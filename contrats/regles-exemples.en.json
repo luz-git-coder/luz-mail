@@ -1,0 +1,203 @@
+{
+  "_licence": "SPDX-License-Identifier: MIT",
+  "_note": "7 example rules, format 1 (contrats/regle-format.md), English counterpart of regles-exemples.json. Fictitious addresses and domains (.example, RFC 2606).",
+  "regles": [
+    {
+      "format": 1,
+      "nom": "Energy supplier bills",
+      "si": {
+        "tout": [
+          {
+            "champ": "expediteur_domaine",
+            "op": "egal",
+            "valeur": "energy.example"
+          },
+          {
+            "champ": "a_piece_jointe",
+            "op": "vrai"
+          }
+        ]
+      },
+      "alors": [
+        {
+          "action": "etiqueter",
+          "etiquette": "Bills"
+        },
+        {
+          "action": "archiver"
+        }
+      ],
+      "arreter": true
+    },
+    {
+      "format": 1,
+      "nom": "Newsletters",
+      "si": {
+        "un_de": [
+          {
+            "champ": "liste_id",
+            "op": "contient",
+            "valeur": "."
+          },
+          {
+            "champ": "objet",
+            "op": "contient",
+            "valeur": "newsletter"
+          }
+        ]
+      },
+      "alors": [
+        {
+          "action": "etiqueter",
+          "etiquette": "Newsletters"
+        },
+        {
+          "action": "marquer_lu"
+        },
+        {
+          "action": "deplacer",
+          "dossier": "Newsletters"
+        }
+      ],
+      "arreter": true
+    },
+    {
+      "format": 1,
+      "nom": "Priority clients",
+      "si": {
+        "tout": [
+          {
+            "champ": "expediteur_domaine",
+            "op": "dans",
+            "valeur": [
+              "client-a.example",
+              "client-b.example"
+            ]
+          },
+          {
+            "champ": "lu",
+            "op": "faux"
+          }
+        ]
+      },
+      "alors": [
+        {
+          "action": "etiqueter",
+          "etiquette": "Clients"
+        },
+        {
+          "action": "drapeau"
+        }
+      ],
+      "arreter": false
+    },
+    {
+      "format": 1,
+      "nom": "Job alerts",
+      "si": {
+        "tout": [
+          {
+            "champ": "expediteur",
+            "op": "finit_par",
+            "valeur": "@alerts.jobs.example"
+          },
+          {
+            "champ": "objet",
+            "op": "commence_par",
+            "valeur": "New jobs"
+          }
+        ]
+      },
+      "alors": [
+        {
+          "action": "etiqueter",
+          "etiquette": "Jobs"
+        }
+      ],
+      "arreter": false
+    },
+    {
+      "format": 1,
+      "nom": "Old read mail in the personal inbox",
+      "si": {
+        "tout": [
+          {
+            "champ": "boite",
+            "op": "egal",
+            "valeur": "perso"
+          },
+          {
+            "champ": "lu",
+            "op": "vrai"
+          },
+          {
+            "champ": "age_jours",
+            "op": "plus_de",
+            "valeur": 30
+          },
+          {
+            "non": {
+              "champ": "etiquette",
+              "op": "egal",
+              "valeur": "Clients"
+            }
+          }
+        ]
+      },
+      "alors": [
+        {
+          "action": "archiver"
+        }
+      ],
+      "arreter": false
+    },
+    {
+      "format": 1,
+      "nom": "Reply to quote requests",
+      "si": {
+        "tout": [
+          {
+            "champ": "objet",
+            "op": "contient",
+            "valeur": "quote"
+          },
+          {
+            "champ": "dossier",
+            "op": "egal",
+            "valeur": "INBOX"
+          }
+        ]
+      },
+      "alors": [
+        {
+          "action": "etiqueter",
+          "etiquette": "Quotes"
+        },
+        {
+          "action": "preparer_brouillon",
+          "modele": "Hello,\n\nThank you for your quote request. I will get back to you within 48 hours.\n\nBest regards"
+        }
+      ],
+      "arreter": true
+    },
+    {
+      "format": 1,
+      "nom": "Newsletters to suggest for deletion",
+      "si": {
+        "tout": [
+          {
+            "champ": "expediteur_domaine",
+            "op": "egal",
+            "valeur": "letter.example"
+          }
+        ]
+      },
+      "alors": [
+        {
+          "action": "suggerer_suppression"
+        }
+      ],
+      "arreter": false
+    }
+  ]
+}

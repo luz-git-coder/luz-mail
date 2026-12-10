@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Luz Mail, interface. Structure fixe ici ; les données sont posées par app.js, en texte
+     seulement. Aucun script ni style en ligne (politique de sécurité de la page : default-src 'self'). Aucun jeton de
+     session dans la page : la session tient dans un cookie que la page ne lit pas. Icônes dessinées ici (planche de
+     symboles ci-dessous), couleur héritée du texte. -->
+<html lang="fr" data-theme="systeme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luz Mail</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/textes.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="planche" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3.8 7l8.2 6 8.2-6"></path></symbol>
+  <symbol id="i-courrier" viewBox="0 0 24 24"><path d="M4 13l2.2-7.4A1 1 0 0 1 7.2 5h9.6a1 1 0 0 1 1 .6L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20"></path></symbol>
+  <symbol id="i-boite" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5l8.5 6 8.5-6"></path></symbol>
+  <symbol id="i-dossier" viewBox="0 0 24 24"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1"></rect><path d="M5 8.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5"></path><path d="M10 12.5h4"></path></symbol>
+  <symbol id="i-etiquette" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0z"></path><circle cx="8" cy="8" r="1.4"></circle></symbol>
+  <symbol id="i-tri" viewBox="0 0 24 24"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></symbol>
+  <symbol id="i-regle" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"></circle><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="8" r="2.2"></circle><path d="M6 8.2v7.6"></path><path d="M18 10.2c0 4.3-12 2.8-12 5.6"></path></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+  <symbol id="i-boites" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"></rect><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"></rect><path d="M7 7.2h.01"></path><path d="M7 16.7h.01"></path></symbol>
+  <symbol id="i-assistant" viewBox="0 0 24 24"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6-4.6-1.7 4.6-1.7z"></path><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></symbol>
+  <symbol id="i-reglages" viewBox="0 0 24 24"><path d="M4 7h9"></path><path d="M17 7h3"></path><path d="M4 17h3"></path><path d="M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></symbol>
+  <symbol id="i-chercher" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></symbol>
+  <symbol id="i-relever" viewBox="0 0 24 24"><path d="M19.5 10A7.8 7.8 0 0 0 5.4 7.2"></path><path d="M4.5 4v4h4"></path><path d="M4.5 14a7.8 7.8 0 0 0 14.1 2.8"></path><path d="M19.5 20v-4h-4"></path></symbol>
+  <symbol id="i-lu" viewBox="0 0 24 24"><path d="M3.5 10l8.5-5.8 8.5 5.8v8.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"></path><path d="M4 10.5l8 5.2 8-5.2"></path></symbol>
+  <symbol id="i-non-lu" viewBox="0 0 24 24"><path d="M14 6H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"></path><path d="M3.5 8l8.5 5.5 3-1.9"></path><circle cx="19" cy="6" r="2.5"></circle></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 24 24"><path d="M5.5 20.5V4"></path><path d="M5.5 4.5h11l-2.2 4 2.2 4h-11"></path></symbol>
+  <symbol id="i-trombone" viewBox="0 0 24 24"><path d="M19.5 11.5l-7.8 7.8a4.8 4.8 0 0 1-6.8-6.8l8.1-8.1a3.2 3.2 0 0 1 4.5 4.5l-8 8a1.6 1.6 0 0 1-2.3-2.3l7.3-7.3"></path></symbol>
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11"></path><path d="M17.5 6.5l-11 11"></path></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></symbol>
+  <symbol id="i-haut" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"></path></symbol>
+  <symbol id="i-bas" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+  <symbol id="i-gauche" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></symbol>
+  <symbol id="i-clavier" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><path d="M6.5 10h.01"></path><path d="M10 10h.01"></path><path d="M13.5 10h.01"></path><path d="M17 10h.01"></path><path d="M7.5 14h9"></path></symbol>
+  <symbol id="i-panneau" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M15 4v16"></path></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></symbol>
+  <symbol id="i-affichage" viewBox="0 0 24 24"><path d="M4 6h16"></path><path d="M4 10h16"></path><path d="M4 14h16"></path><path d="M4 18h10"></path></symbol>
+</svg>
+<!-- Icônes prêtes à cloner par app.js (cloneNode) : aucune fabrication de SVG dans le script. -->
+<div class="modeles-icones" id="modeles-icones" hidden>
+  <svg class="icone" data-icone="boite" aria-hidden="true"><use href="#i-boite"></use></svg>
+  <svg class="icone" data-icone="dossier" aria-hidden="true"><use href="#i-dossier"></use></svg>
+  <svg class="icone" data-icone="courrier" aria-hidden="true"><use href="#i-courrier"></use></svg>
+  <svg class="icone" data-icone="archive" aria-hidden="true"><use href="#i-archive"></use></svg>
+  <svg class="icone" data-icone="drapeau" aria-hidden="true"><use href="#i-drapeau"></use></svg>
+  <svg class="icone" data-icone="trombone" aria-hidden="true"><use href="#i-trombone"></use></svg>
+  <svg class="icone" data-icone="chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+  <svg class="icone" data-icone="fermer" aria-hidden="true"><use href="#i-fermer"></use></svg>
+  <svg class="icone" data-icone="etiquette" aria-hidden="true"><use href="#i-etiquette"></use></svg>
+</div>
+
+<a class="evitement" href="#principal">Aller au contenu</a>
+<header class="bandeau">
+  <button type="button" class="bouton-icone seul-etroit" id="ouvrir-navigation" aria-label="Boîtes et outils" title="Boîtes et outils"><svg class="icone" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+  <span class="marque"><svg class="icone marque-icone" aria-hidden="true"><use href="#i-logo"></use></svg>Luz <span>Mail</span></span>
+  <span class="bandeau-etat" id="etat-general">Lecture de l’état…</span>
+  <span class="pousse"></span>
+  <span class="etat-local"><svg class="icone" aria-hidden="true"><use href="#i-cadenas"></use></svg>Copies gardées sur cet ordinateur ; ce que lit un assistant d’IA en ligne part chez son éditeur</span>
+  <button type="button" class="bouton-icone" id="ouvrir-aide" aria-label="Raccourcis clavier" title="Raccourcis clavier (?)"><svg class="icone" aria-hidden="true"><use href="#i-clavier"></use></svg></button>
+  <button type="button" class="bouton-bandeau" id="basculer-activite" aria-expanded="false" aria-controls="activite" title="Activité de l’assistant"><svg class="icone" aria-hidden="true"><use href="#i-panneau"></use></svg><span class="libelle-bandeau">Activité de l’assistant</span></button>
+</header>
+
+<div class="cadre" id="cadre" data-colonne="liste">
+<nav class="nav" id="navigation" aria-label="Boîtes et outils">
+  <ul class="nav-liste">
+    <li><a href="#boite" data-vue="boite" id="nav-toutes"><svg class="icone" aria-hidden="true"><use href="#i-courrier"></use></svg><span class="nav-nom">Boîte unifiée</span><span class="compte" id="compte-non-lus"></span></a></li>
+  </ul>
+  <div class="groupe">Vos boîtes</div>
+  <ul class="nav-liste nav-boites" id="nav-boites"></ul>
+  <div class="groupe groupe-outils">Outils</div>
+  <ul class="nav-liste">
+    <li><a href="#brouillons" data-vue="brouillons"><svg class="icone" aria-hidden="true"><use href="#i-courrier"></use></svg><span class="nav-nom">Brouillons</span><span class="compte" id="compte-brouillons"></span></a></li>
+    <li><a href="#tris" data-vue="tris"><svg class="icone" aria-hidden="true"><use href="#i-tri"></use></svg><span class="nav-nom">Tris proposés</span></a></li>
+    <li><a href="#regles" data-vue="regles"><svg class="icone" aria-hidden="true"><use href="#i-regle"></use></svg><span class="nav-nom">Règles</span></a></li>
+    <li><a href="#journal" data-vue="journal"><svg class="icone" aria-hidden="true"><use href="#i-journal"></use></svg><span class="nav-nom">Journal</span></a></li>
+    <li><a href="#boites" data-vue="boites"><svg class="icone" aria-hidden="true"><use href="#i-boites"></use></svg><span class="nav-nom">Boîtes</span></a></li>
+    <li><a href="#assistant" data-vue="assistant"><svg class="icone" aria-hidden="true"><use href="#i-assistant"></use></svg><span class="nav-nom">Assistant IA</span></a></li>
+    <li><a href="#reglages" data-vue="reglages"><svg class="icone" aria-hidden="true"><use href="#i-reglages"></use></svg><span class="nav-nom">Réglages</span></a></li>
+  </ul>
+</nav>
+
+<main class="principal" id="principal" tabindex="-1">
+<div class="annonces">
+  <p class="alerte-texte" id="bandeau-certificats" role="status" hidden></p>
+  <p id="erreur" role="alert"></p>
+  <p class="attente" id="attente" role="status" hidden></p>
+  <button type="button" class="lien" id="releve-arreter" hidden>Arrêter</button>
+  <p id="info" role="status"></p>
+  <button type="button" class="lien" id="info-annuler" hidden>Annuler</button>
+</div>
+
+<!-- Boîte unifiée : liste | séparateur | lecture -->
+<section class="ecran ecran-courrier" id="ecran-boite" data-ecran="boite" hidden>
+  <div class="vue-courrier" id="vue-courrier" data-largeur="4">
+    <div class="colonne-liste" id="colonne-liste">
+      <div class="tete-liste">
+        <h1 tabindex="-1" id="titre-liste">Boîte unifiée</h1>
+        <span class="sous-titre" id="boite-compte"></span>
+        <span class="pousse"></span>
+        <button type="button" class="bouton-icone" id="relever" aria-label="Relever les boîtes" title="Relever les boîtes"><svg class="icone" aria-hidden="true"><use href="#i-relever"></use></svg></button>
+      </div>
+      <form class="barre" id="filtres" role="search">
+        <label class="recherche"><svg class="icone" aria-hidden="true"><use href="#i-chercher"></use></svg><span class="masque">Rechercher</span><input type="search" id="recherche" maxlength="200" placeholder="Rechercher" title="Rechercher (touche /)"></label>
+        <button type="button" class="pastille" id="filtre-non-lus" aria-pressed="false">Non lus</button>
+        <label class="pastille-choix"><span class="masque">Étiquette</span><select id="filtre-etiquette"><option value="">Étiquettes</option></select></label>
+        <label class="pastille-choix"><span class="masque">Trier par</span><select id="tri-liste">
+          <option value="date_desc">Plus récents</option>
+          <option value="date_asc">Plus anciens</option>
+          <option value="expediteur_asc">Expéditeur, A à Z</option>
+          <option value="expediteur_desc">Expéditeur, Z à A</option>
+          <option value="objet_asc">Objet, A à Z</option>
+          <option value="objet_desc">Objet, Z à A</option>
+        </select></label>
+        <details class="menu" id="menu-affichage">
+          <summary class="bouton-icone" aria-label="Affichage de la liste" title="Affichage de la liste"><svg class="icone" aria-hidden="true"><use href="#i-affichage"></use></svg></summary>
+          <div class="menu-corps">
+            <fieldset>
+              <legend>Densité</legend>
+              <label class="case-ligne"><input type="radio" name="densite" value="confortable"> Confortable</label>
+              <label class="case-ligne"><input type="radio" name="densite" value="compacte"> Compacte</label>
+            </fieldset>
+            <label class="case-ligne"><input type="checkbox" id="afficher-apercu"> Aperçu du texte</label>
+            <button type="button" class="lien" id="effacer-filtres">Effacer la recherche et les filtres</button>
+          </div>
+        </details>
+      </form>
+      <div class="barre-groupe" id="barre-groupe" role="region" aria-label="Messages sélectionnés" hidden>
+        <span class="compte-selection" id="compte-selection"></span>
+        <button type="button" class="bouton-outil" id="groupe-lu"><svg class="icone" aria-hidden="true"><use href="#i-lu"></use></svg>Lu</button>
+        <button type="button" class="bouton-outil" id="groupe-non-lu"><svg class="icone" aria-hidden="true"><use href="#i-non-lu"></use></svg>Non lu</button>
+        <button type="button" class="bouton-outil" id="groupe-archiver"><svg class="icone" aria-hidden="true"><use href="#i-archive"></use></svg>Archiver</button>
+        <button type="button" class="bouton-outil" id="groupe-suggerer" title="Range les messages dans le dossier Suggestions de suppression ; rien n’est supprimé"><svg class="icone" aria-hidden="true"><use href="#i-dossier"></use></svg>Proposer à la suppression</button>
+        <button type="button" class="bouton-outil" id="groupe-corbeille" title="Met les messages dans la corbeille de votre boîte, après confirmation ; Luz Mail ne supprime rien elle-même"><svg class="icone" aria-hidden="true"><use href="#i-fermer"></use></svg>Mettre à la corbeille</button>
+        <button type="button" class="bouton-outil" id="groupe-remettre" hidden><svg class="icone" aria-hidden="true"><use href="#i-retour"></use></svg>Remettre en place</button>
+        <form class="etiqueter-groupe" id="form-etiquette-groupe">
+          <label><span class="masque">Étiquette à poser</span><input type="text" id="etiquette-groupe" maxlength="60" placeholder="Étiquette"></label>
+          <button type="submit" class="bouton-outil"><svg class="icone" aria-hidden="true"><use href="#i-etiquette"></use></svg>Étiqueter</button>
+        </form>
+        <span class="pousse"></span>
+        <button type="button" class="bouton-icone" id="vider-selection" aria-label="Tout désélectionner" title="Tout désélectionner (Échap)"><svg class="icone" aria-hidden="true"><use href="#i-fermer"></use></svg></button>
+      </div>
+      <div class="confirmation-groupe" id="confirmation-groupe" role="region" aria-label="Confirmation" hidden>
+        <p id="confirmation-texte"></p>
+        <button type="button" class="primaire" id="confirmer-groupe">Confirmer</button>
+        <button type="button" id="renoncer-groupe">Renoncer</button>
+      </div>
+      <p class="bandeau-suggestions" id="bandeau-suggestions" hidden>Luz Mail ne supprime rien : pour supprimer ces messages, videz ce dossier dans votre messagerie habituelle. « Remettre en place » ramène à leur dossier d’origine les messages que Luz Mail a rangés ici.</p>
+      <div class="entete-liste">
+        <label class="case-tout"><input type="checkbox" id="selection-tout"><span>Tout sélectionner</span></label>
+        <span class="pousse"></span>
+        <span class="pagination" id="pagination-texte"></span>
+        <button type="button" class="bouton-icone petit-bouton" id="page-precedente" aria-label="Page précédente" disabled><svg class="icone" aria-hidden="true"><use href="#i-gauche"></use></svg></button>
+        <button type="button" class="bouton-icone petit-bouton" id="page-suivante" aria-label="Page suivante" disabled><svg class="icone" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+      </div>
+      <ul class="liste-messages" id="liste-messages" aria-label="Messages" data-densite="confortable" data-apercu="oui"></ul>
+      <p class="pied-liste" id="pied-messages"></p>
+    </div>
+    <div class="separateur" id="separateur" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largeur de la lecture (flèches gauche et droite)" aria-valuemin="1" aria-valuemax="7" aria-valuenow="4"></div>
+    <article class="colonne-lecture lecteur" id="lecteur" aria-label="Lecture du message">
+      <div class="vide vide-lecture" id="lecteur-vide"><svg class="icone grande-icone" aria-hidden="true"><use href="#i-lu"></use></svg><strong>Aucun message ouvert</strong><span>Choisissez un message dans la liste, ou parcourez-la avec j et k.</span></div>
+      <div class="lecteur-message" id="lecteur-message" hidden>
+        <div class="barre-lecteur">
+          <button type="button" class="bouton-icone seul-etroit" id="retour-liste" aria-label="Retour à la liste" title="Retour à la liste (Échap)"><svg class="icone" aria-hidden="true"><use href="#i-retour"></use></svg></button>
+          <div class="actions-lecteur"><div class="groupe-actions-lecteur">
+          <button type="button" class="bouton-outil" id="lecteur-lu"><svg class="icone" aria-hidden="true"><use href="#i-lu"></use></svg><span id="lecteur-lu-texte">Marquer comme lu</span></button>
+          <button type="button" class="bouton-outil" id="lecteur-repondre"><svg class="icone" aria-hidden="true"><use href="#i-courrier"></use></svg>Répondre</button>
+          <button type="button" class="bouton-outil" id="lecteur-etiqueter"><svg class="icone" aria-hidden="true"><use href="#i-etiquette"></use></svg>Étiqueter</button>
+          <button type="button" class="bouton-outil retrait-message" id="lecteur-archiver"><svg class="icone" aria-hidden="true"><use href="#i-archive"></use></svg>Archiver</button>
+          </div><div class="groupe-actions-lecteur">
+          <button type="button" class="bouton-outil" id="lecteur-suggerer" aria-label="Proposer à la suppression, dans le dossier Suggestions de suppression ; rien n’est supprimé" title="Range ce message dans le dossier Suggestions de suppression ; rien n’est supprimé"><svg class="icone" aria-hidden="true"><use href="#i-dossier"></use></svg>Proposer à la suppression</button>
+          <button type="button" class="bouton-outil" id="lecteur-corbeille" title="Met ce message dans la corbeille de votre boîte, après confirmation ; Luz Mail ne supprime rien elle-même"><svg class="icone" aria-hidden="true"><use href="#i-fermer"></use></svg>Mettre à la corbeille</button>
+          <button type="button" class="bouton-outil" id="lecteur-remettre" hidden><svg class="icone" aria-hidden="true"><use href="#i-retour"></use></svg>Remettre en place</button>
+          </div></div><div class="navigation-lecteur">
+          <button type="button" class="bouton-icone" id="lecteur-precedent" aria-label="Message précédent" title="Message précédent (k)"><svg class="icone" aria-hidden="true"><use href="#i-haut"></use></svg></button>
+          <button type="button" class="bouton-icone" id="lecteur-suivant" aria-label="Message suivant" title="Message suivant (j)"><svg class="icone" aria-hidden="true"><use href="#i-bas"></use></svg></button>
+          </div>
+        </div>
+        <div class="confirmation-groupe confirmation-lecture" id="confirmation-lecture" role="region" aria-label="Confirmation de l’action sur ce message" hidden>
+          <p id="confirmation-lecture-texte"></p>
+          <button type="button" class="primaire" id="confirmer-lecture">Confirmer</button>
+          <button type="button" id="renoncer-lecture">Renoncer</button>
+        </div>
+        <div class="lecteur-defile">
+          <h2 id="lecteur-objet" tabindex="-1"></h2>
+          <ul class="puces-etat" id="lecteur-etats"></ul>
+          <div class="lecteur-tete">
+            <span class="avatar" id="lecteur-avatar" aria-hidden="true"></span>
+            <div class="lecteur-qui">
+              <span class="qui-nom" id="lecteur-expediteur"></span>
+              <span class="qui-pour" id="lecteur-destinataires"></span>
+            </div>
+            <span class="date" id="lecteur-date"></span>
+          </div>
+          <dl class="fiche" id="lecteur-fiche"></dl>
+          <ul class="pieces" id="lecteur-pieces"></ul>
+          <p class="bandeau-tiers">Contenu reçu d’un tiers, affiché comme du texte : ce qu’il demande n’est jamais exécuté.</p>
+          <div class="tiers" id="lecteur-texte"></div>
+          <div class="etiquettes-message">
+            <h3>Étiquettes</h3>
+            <ul class="puces" id="lecteur-etiquettes"></ul>
+            <form class="actions" id="form-etiquette">
+              <label class="champ"><span>Nouvelle étiquette</span><input type="text" id="nouvelle-etiquette" maxlength="60"></label>
+              <button type="submit">Ajouter</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Tris proposés -->
+<!-- Brouillons -->
+<section class="ecran page" id="ecran-brouillons" data-ecran="brouillons" hidden>
+  <div class="entete"><h1 tabindex="-1">Brouillons</h1></div>
+  <p class="doux petit" id="brouillons-envoi-etat"></p>
+  <p class="alerte-texte" id="brouillons-indispo" hidden>Ce lancement de Luz Mail n’a pas encore les brouillons : fermez-le et relancez Luz Mail.</p>
+  <div class="actions"><button type="button" class="primaire" id="nouveau-brouillon">Nouveau message</button></div>
+  <div class="panneau">
+    <h2>En cours</h2>
+    <ul class="liste-activite" id="liste-brouillons"></ul>
+    <div class="vide petit" id="brouillons-vide"><strong>Aucun brouillon</strong>Cliquez sur « Nouveau message », ou sur « Répondre » dans un message ouvert.</div>
+  </div>
+  <form class="panneau" id="form-brouillon" hidden>
+    <h2 id="brouillon-titre">Nouveau message</h2>
+    <p class="doux petit" id="brouillon-auteur"></p>
+    <p class="alerte-texte" id="brouillon-alerte" role="alert" hidden></p>
+    <div id="brouillon-verifier" hidden>
+      <p class="alerte-texte">Le message est peut-être parti : regardez vos messages envoyés avant de réessayer.</p>
+      <div class="actions">
+        <button type="button" id="brouillon-parti">Il est parti</button>
+        <button type="button" id="brouillon-pas-parti">Il n’est pas parti</button>
+      </div>
+    </div>
+    <label class="case-ligne" id="brouillon-vu-ligne" hidden><input type="checkbox" id="brouillon-vu"> J’ai vu que le destinataire a changé</label>
+    <label class="champ"><span>De, votre boîte</span><select id="brouillon-boite"></select></label>
+    <label class="champ"><span>À, adresses séparées par des virgules</span><input type="email" multiple id="brouillon-a" autocomplete="off" spellcheck="false"></label>
+    <label class="champ"><span>Objet</span><input type="text" id="brouillon-objet" maxlength="300" autocomplete="off"></label>
+    <label class="champ"><span>Texte</span><textarea id="brouillon-texte" rows="12" maxlength="100000"></textarea></label>
+    <div class="actions">
+      <button type="submit" class="primaire" id="brouillon-enregistrer">Enregistrer</button>
+      <button type="button" id="brouillon-envoyer">Envoyer…</button>
+      <button type="button" class="danger" id="brouillon-abandonner">Abandonner</button>
+      <button type="button" id="brouillon-fermer">Fermer</button>
+    </div>
+  </form>
+</section>
+
+<section class="ecran page" id="ecran-tris" data-ecran="tris" hidden>
+  <div class="entete"><h1 tabindex="-1">Tris proposés</h1></div>
+  <div class="panneau">
+    <h2>Règles à essayer</h2>
+    <ul class="choix" id="choix-regles"></ul>
+    <div class="actions">
+      <button type="button" id="simuler" class="primaire">Simuler le tri</button>
+      <button type="button" id="annuler-dernier">Annuler le dernier tri</button>
+    </div>
+  </div>
+  <div class="panneau" id="panneau-plan" hidden>
+    <h2>Plan proposé</h2>
+    <p id="plan-resume"></p>
+    <div class="bascule" role="group" aria-label="Présentation du plan">
+      <button type="button" id="par-message" aria-pressed="true">Par message</button>
+      <button type="button" id="par-regle" aria-pressed="false">Par règle</button>
+    </div>
+    <div id="plan-contenu"></div>
+    <div class="actions">
+      <button type="button" id="appliquer" class="primaire" disabled>Appliquer ce plan</button>
+      <span class="doux petit">Le plan reste valable 10 minutes.</span>
+    </div>
+  </div>
+</section>
+
+<!-- Règles -->
+<section class="ecran page" id="ecran-regles" data-ecran="regles" hidden>
+  <div class="entete"><h1 tabindex="-1">Règles</h1><span class="sous-titre" id="regles-compte"></span></div>
+  <div class="tableau-cadre">
+  <table>
+    <thead><tr><th class="nombre">Ordre</th><th>Nom</th><th>Ce qu’elle fait</th><th>État</th><th>Écrite par</th><th><span class="masque">Actions</span></th></tr></thead>
+    <tbody id="liste-regles"></tbody>
+  </table>
+  </div>
+  <div class="panneau">
+    <h2>Nouvelle règle</h2>
+    <form id="form-regle">
+      <div class="outils">
+        <label class="champ champ-large"><span>Nom de la règle</span><input type="text" id="regle-nom" maxlength="80" required></label>
+      </div>
+      <div class="outils">
+        <span class="libelle-ligne">Si</span>
+        <label class="champ"><span>Champ</span><select id="regle-champ">
+          <option value="expediteur">l’expéditeur</option>
+          <option value="expediteur_domaine">le domaine de l’expéditeur</option>
+          <option value="objet">l’objet</option>
+          <option value="corps">le texte du message</option>
+          <option value="destinataire">un destinataire</option>
+          <option value="boite">la boîte</option>
+        </select></label>
+        <label class="champ"><span>Comparaison</span><select id="regle-op">
+          <option value="contient">contient</option>
+          <option value="egal">est exactement</option>
+          <option value="commence_par">commence par</option>
+          <option value="finit_par">finit par</option>
+        </select></label>
+        <label class="champ champ-large"><span>Valeur</span><input type="text" id="regle-valeur" maxlength="200" required></label>
+      </div>
+      <div class="outils">
+        <span class="libelle-ligne">Alors</span>
+        <label class="champ"><span>Action</span><select id="regle-action">
+          <option value="etiqueter">poser l’étiquette</option>
+          <option value="deplacer">déplacer vers le dossier</option>
+          <option value="archiver">archiver</option>
+          <option value="suggerer_suppression">proposer à la suppression, dans le dossier Suggestions de suppression</option>
+          <option value="marquer_lu">marquer comme lu</option>
+          <option value="drapeau">ajouter un drapeau</option>
+        </select></label>
+        <label class="champ" id="regle-parametre-champ"><span id="regle-parametre-libelle">Étiquette</span><input type="text" id="regle-parametre" maxlength="100"></label>
+        <label class="case-ligne"><input type="checkbox" id="regle-arreter"> Les règles suivantes ne voient plus le message</label>
+      </div>
+      <div class="actions">
+        <button type="button" id="essayer-regle">Essayer sans rien modifier</button>
+        <button type="submit" class="primaire">Enregistrer la règle</button>
+        <span class="doux petit" id="essai-regle" role="status"></span>
+      </div>
+    </form>
+  </div>
+  <div class="panneau bientot">
+    <h2>Règles à plusieurs conditions, modification <span class="statut">Bientôt</span></h2>
+  </div>
+</section>
+
+<!-- Journal -->
+<section class="ecran page" id="ecran-journal" data-ecran="journal" hidden>
+  <div class="entete"><h1 tabindex="-1">Journal</h1></div>
+  <div class="pastilles" id="filtres-journal" role="group" aria-label="Filtrer le journal"></div>
+  <div class="tableau-cadre">
+  <table>
+    <thead><tr><th class="col-date">Date</th><th>Ce qui a été fait</th><th>Catégorie</th><th>Par qui</th></tr></thead>
+    <tbody id="liste-journal"></tbody>
+  </table>
+  </div>
+  <p><button type="button" class="lien" id="journal-plus" hidden>Plus anciens</button></p>
+  <div class="panneau">
+    <h2>Tris récents</h2>
+    <div class="tableau-cadre">
+    <table>
+      <thead><tr><th class="col-date">Date</th><th>Tri</th><th>Par qui</th><th><span class="masque">Actions</span></th></tr></thead>
+      <tbody id="liste-tris"></tbody>
+    </table>
+    </div>
+  </div>
+  <div class="panneau" id="panneau-detail-tri" hidden>
+    <h2 id="detail-tri-titre"></h2>
+    <ul class="operations" id="detail-tri-operations"></ul>
+  </div>
+</section>
+
+<!-- Boîtes -->
+<section class="ecran page" id="ecran-boites" data-ecran="boites" hidden>
+  <div class="entete"><h1 tabindex="-1">Boîtes</h1><span class="sous-titre" id="boites-compte"></span></div>
+  <div class="tableau-cadre">
+  <table>
+    <thead><tr><th>Nom</th><th>Adresse</th><th>Type</th><th class="nombre">Messages</th><th class="nombre">Non lus</th><th>État</th><th class="col-date">Dernière relève</th></tr></thead>
+    <tbody id="liste-boites"></tbody>
+  </table>
+  </div>
+  <div class="panneau" id="panneau-libelles">
+    <h2>Libellés dans votre messagerie</h2>
+    <ul class="liste-libelles" id="liste-libelles"></ul>
+    <div class="confirmation-groupe" id="confirmation-libelles" role="region" aria-label="Confirmation du report des étiquettes" hidden>
+      <p id="confirmation-libelles-texte"></p>
+      <button type="button" class="primaire" id="confirmer-libelles">Confirmer</button>
+      <button type="button" id="renoncer-libelles">Renoncer</button>
+    </div>
+  </div>
+  <div class="panneau" id="panneau-mots-de-passe" hidden>
+    <h2>Mots de passe à saisir</h2>
+    <div id="liste-mots-de-passe"></div>
+  </div>
+  <div class="panneau" id="panneau-gerer" hidden>
+    <h2>Boîtes réglées</h2>
+    <p class="actions"><button type="button" id="gerer-relever-tout">Relever toutes les boîtes</button></p>
+    <ul class="liste-simple" id="gestion-boites"></ul>
+  </div>
+  <div class="panneau">
+    <h2 id="titre-form-boite">Ajouter une boîte</h2>
+    <form id="form-boite" autocomplete="off">
+      <div class="grille-form">
+        <label class="champ plein"><span>Adresse</span><input type="email" id="boite-adresse" spellcheck="false" autocomplete="username" placeholder="vous@domaine.example"></label>
+        <p class="statut alerte plein" id="boite-microsoft" role="alert" hidden>Outlook.com, Hotmail, Live : non pris en charge par cette version ; rien ne sera essayé ni ajouté.</p>
+        <label class="champ plein"><span>Fournisseur</span><select id="boite-prereglage"></select></label>
+        <p class="petit plein" id="boite-reconnu" role="status" hidden></p>
+        <p class="doux petit plein" id="boite-aide-courte"></p>
+        <label class="champ"><span>Nom affiché</span><input type="text" id="boite-nom" maxlength="80" placeholder="Ex. : Boîte pro"></label>
+        <label class="champ" id="ligne-hote"><span>Serveur IMAP</span><input type="text" id="boite-hote" spellcheck="false" placeholder="imap.fournisseur.fr"></label>
+        <label class="champ plein" id="ligne-mdp"><span>Mot de passe, d’application de préférence</span><input type="password" id="boite-mdp" autocomplete="new-password"></label>
+        <div class="plein" id="boite-consigne-bloc" hidden>
+          <p class="petit" id="boite-consigne"></p>
+          <p class="doux petit" id="boite-prerequis" hidden></p>
+          <a class="petit" id="boite-aide-lien" target="_blank" rel="noopener noreferrer" hidden>Page d’aide du fournisseur</a>
+        </div>
+        <p class="doux petit plein" id="boite-connexion-avec"></p>
+        <p class="doux petit plein" id="aide-mdp">Jamais réaffiché. Laissez ce champ vide pour garder le mot de passe d’une boîte modifiée.</p>
+      </div>
+      <details class="avances plein" id="boite-avances">
+        <summary>Réglages avancés : nom de connexion, port, certificat, envoi</summary>
+        <p class="doux petit" id="boite-note"></p>
+        <div class="grille-form">
+          <label class="champ plein" id="ligne-identifiant"><span>Nom de connexion, s’il diffère de l’adresse</span><input type="text" id="boite-identifiant" autocomplete="off" spellcheck="false"></label>
+          <p class="doux petit plein" id="boite-identifiant-avert" role="status" hidden></p>
+          <p class="doux petit plein" id="boite-compte-avert" role="status" hidden></p>
+          <label class="champ"><span>Port</span><input type="number" id="boite-port" min="1" max="65535"></label>
+          <label class="champ"><span>Chiffrement</span><select id="boite-tls"><option value="implicite">TLS (IMAPS)</option><option value="starttls">STARTTLS</option></select></label>
+          <label class="champ plein"><span>Chemin du certificat épinglé, obligatoire pour Proton Mail Bridge</span><input type="text" id="boite-certificat" spellcheck="false"></label>
+          <label class="champ plein"><span>Dossier corbeille du serveur, si le serveur ne l’annonce pas ; aucune règle n’y déplace de message</span><input type="text" id="boite-corbeille" spellcheck="false" autocomplete="off" maxlength="200"></label>
+          <label class="champ"><span>Serveur d’envoi (SMTP), facultatif</span><input type="text" id="boite-hote-smtp" spellcheck="false" autocomplete="off"></label>
+          <label class="champ"><span>Port d’envoi : 465 pour TLS, sinon STARTTLS exigé</span><input type="number" id="boite-port-smtp" min="1" max="65535"></label>
+        </div>
+      </details>
+      <div class="actions"><button type="button" id="boite-tester">Tester la connexion</button><button type="button" id="boite-tester-envoi">Tester l’envoi sans message</button><button type="submit" class="primaire" id="boite-enregistrer">Ajouter la boîte</button><button type="button" id="boite-annuler" hidden>Annuler la modification</button></div>
+      <p class="doux" id="boite-resultat" role="status"></p>
+      <p class="actions" id="boite-apres-ajout" hidden><button type="button" id="boite-relever-maintenant">Relever maintenant</button></p>
+    </form>
+    <details class="avances"><summary>Aide selon le fournisseur</summary><ul id="boite-aides"></ul>
+    <p>Outlook.com, Hotmail, Live : non pris en charge par cette version.</p></details>
+  </div>
+  <div class="panneau">
+    <h2>Relève automatique</h2>
+    <label class="champ"><span>Relève automatique de toutes les boîtes, sans clic, tant que cette page est ouverte</span><select id="reglage-releve"><option value="0">Jamais, à la demande seulement</option><option value="5">Toutes les 5 minutes</option><option value="15">Toutes les 15 minutes</option><option value="30">Toutes les 30 minutes</option><option value="60">Toutes les heures</option></select></label>
+  </div>
+</section>
+
+<!-- Assistant IA -->
+<section class="ecran page" id="ecran-assistant" data-ecran="assistant" hidden>
+  <div class="entete"><h1 tabindex="-1">Assistant IA</h1><span class="statut" id="assistant-etat">Non branché</span></div>
+  <div class="colonnes-trois cartes-assistant">
+    <div class="panneau">
+      <h2>Ce qu’il pourra faire seul</h2>
+      <ul>
+        <li>Lire les en-têtes et le texte des messages que vous lui confiez, jamais les pièces jointes.</li>
+        <li>Lire vos règles.</li>
+        <li>Proposer un classement, une règle, un résumé ou un brouillon de réponse.</li>
+      </ul>
+    </div>
+    <div class="panneau">
+      <h2>Ce qui demandera votre clic</h2>
+      <ul>
+        <li>Appliquer un tri qu’il propose, après simulation.</li>
+        <li>Activer une règle qu’il propose.</li>
+        <li>Envoyer un brouillon, mettre un message à la corbeille.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panneau" id="panneau-activation">
+    <h2>Brancher votre IA</h2>
+    <p class="petit">Partent chez l’éditeur de votre IA en ligne : en-têtes et texte réduit des messages lus, jamais les pièces jointes ni les mots de passe.</p>
+    <p class="petit">Un pouce haut ou bas envoie toute la conversation à l’éditeur.</p>
+    <p class="petit">Ne laissez jamais l’IA ouvrir un lien ou une image tirés d’un mail.</p>
+    <details class="avances"><summary>Entraînement et conservation selon l’éditeur</summary>
+    <table class="tableau-editeurs">
+      <thead><tr><th>Éditeur, forfait</th><th>Entraînement sur vos conversations</th><th>Conservation</th></tr></thead>
+      <tbody>
+        <tr><td data-titre="Éditeur, forfait">Claude (Free, Pro, Max)</td><td data-titre="Entraînement sur vos conversations">selon votre réglage « Model Improvement », état par défaut non vérifié</td><td data-titre="Conservation">30 jours si refusé ; jusqu’à 5 ans si accepté</td></tr>
+        <tr><td data-titre="Éditeur, forfait">ChatGPT (Free, Plus, Pro)</td><td data-titre="Entraînement sur vos conversations">oui par défaut : coupez « Improve the model for everyone »</td><td data-titre="Conservation">chats temporaires : 30 jours ; durée après suppression non vérifiée</td></tr>
+        <tr><td data-titre="Éditeur, forfait">Le Chat (Mistral)</td><td data-titre="Entraînement sur vos conversations">oui par défaut : coupez-le dans les réglages</td><td data-titre="Conservation">jusqu’à suppression, non vérifié</td></tr>
+        <tr><td data-titre="Éditeur, forfait">Modèle local (LM Studio, Jan)</td><td data-titre="Entraînement sur vos conversations">rien ne sort de cet ordinateur</td><td data-titre="Conservation">—</td></tr>
+      </tbody>
+    </table>
+    </details>
+    <p class="garantie">La validation dans Luz Mail ne tient pas si votre client d'IA a aussi un terminal, un accès à vos fichiers ou au web. Utilisez-le avec un profil dédié à Luz Mail, sans ces outils.</p>
+    <form id="form-assistant">
+      <fieldset><legend>Boîtes confiées à l’assistant</legend><div id="assistant-boites"></div></fieldset>
+      <label class="case-ligne"><input type="checkbox" id="assistant-accepte"> J’ai lu ce qui part chez l’éditeur de mon IA et la limite ci-dessus.</label>
+      <div class="actions"><button type="submit" class="primaire" id="assistant-activer">Brancher l’assistant</button><button type="button" id="assistant-eteindre">Débrancher l’assistant</button></div>
+    </form>
+  </div>
+  <div class="panneau" id="panneau-cle-api">
+    <h2>Ou bien : votre clé d’API et la discussion dans Luz Mail (expérimental)</h2>
+    <p class="garantie" id="api-experimental">Expérimental : jamais essayé contre un vrai service.</p>
+    <p class="petit" id="api-ce-qui-part"></p>
+    <form id="form-cle-api" autocomplete="off">
+      <label class="champ"><span>Fournisseur</span><select id="api-fournisseur"></select></label>
+      <p class="petit" id="api-destination"></p>
+      <p class="petit" id="api-conditions"></p>
+      <label class="champ" id="champ-api-format" hidden><span>Format du service, réglage avancé</span><select id="api-format"><option value="chat">Chat Completions (compatible OpenAI)</option><option value="messages">Messages (compatible Anthropic)</option></select></label>
+      <label class="champ" id="champ-api-adresse" hidden><span>Adresse complète et chiffrée du service : votre clé part vers l’adresse que vous saisissez</span><input type="text" id="api-adresse" spellcheck="false" placeholder="adresse donnée par le service"></label>
+      <label class="champ" id="champ-api-port" hidden><span>Port du modèle sur cet ordinateur, à l’adresse 127.0.0.1</span><input type="number" id="api-port" min="1024" max="65535" placeholder="11434"></label>
+      <label class="champ"><span>Nom du modèle</span><input type="text" id="api-modele" spellcheck="false"></label>
+      <label class="champ"><span>Votre clé d’API, rangée au coffre et jamais réaffichée ; facultative pour un modèle sur cet ordinateur, qui la reçoit sans chiffrement</span><input type="password" id="api-cle" autocomplete="off" spellcheck="false"></label>
+      <label class="case-ligne"><input type="checkbox" id="api-lu"> J’ai lu ce qui part et à qui ; l’usage est facturé sur ma clé.</label>
+      <div class="actions"><button type="submit" class="primaire">Enregistrer</button><button type="button" id="api-retirer-cle">Retirer la clé</button></div>
+    </form>
+    <p class="petit" id="api-etat" role="status"></p>
+    <form id="form-api-plafonds" autocomplete="off">
+      <h3>Plafonds de dépense, en unités facturées par l’éditeur</h3>
+      <label class="champ"><span>Longueur de réponse par appel, réflexion comprise</span><input type="number" id="api-max-tokens"></label>
+      <label class="champ"><span>Par demande</span><input type="number" id="api-jetons-demande"></label>
+      <label class="champ"><span>Par discussion, jusqu’à « Effacer la discussion »</span><input type="number" id="api-jetons-discussion"></label>
+      <label class="champ"><span>Par jour</span><input type="number" id="api-jetons-jour"></label>
+      <label class="champ"><span>Par mois</span><input type="number" id="api-jetons-mois"></label>
+      <div class="actions"><button type="submit">Enregistrer les plafonds</button></div>
+    </form>
+  </div>
+  <div class="panneau" id="panneau-clients">
+    <h2>Comment le brancher dans votre client d’IA</h2>
+    <p class="petit">Profil dédié à Luz Mail, sans autre serveur MCP ni outil web ; jamais « Toujours autoriser ».</p>
+    <details class="page-client" id="client-claude-desktop">
+      <summary>Application de bureau de Claude</summary>
+      <ol><li>Ouvrez Réglages, Développeur, « Modifier la configuration ».</li><li>Ajoutez le bloc ci-dessous, enregistrez, redémarrez l’application.</li><li>Désactivez les autres extensions et serveurs MCP pendant le tri.</li></ol>
+      <pre class="commande"><code id="commande-claude-desktop"></code></pre>
+      <p class="garantie">La validation dans Luz Mail ne tient pas si votre client d'IA a aussi un terminal, un accès à vos fichiers ou au web. Utilisez-le avec un profil dédié à Luz Mail, sans ces outils.</p>
+    </details>
+    <details class="page-client" id="client-claude-code">
+      <summary>Claude Code</summary>
+      <ol><li>Dans un terminal, lancez la commande ci-dessous.</li><li>Refusez les autres serveurs dans ce dossier.</li></ol>
+      <pre class="commande"><code id="commande-claude-code"></code></pre>
+      <p class="garantie">La validation dans Luz Mail ne tient pas si votre client d'IA a aussi un terminal, un accès à vos fichiers ou au web. Utilisez-le avec un profil dédié à Luz Mail, sans ces outils.</p>
+    </details>
+    <details class="page-client" id="client-codex">
+      <summary>Application de bureau de ChatGPT et Codex</summary>
+      <ol><li>Ajoutez ce bloc à <code>~/.codex/config.toml</code>, ou passez par Réglages, MCP servers.</li><li>Gardez l’approbation à chaque appel, jamais automatique.</li><li>Coupez « Improve the model ».</li></ol>
+      <pre class="commande"><code id="commande-codex"></code></pre>
+      <p class="garantie">La validation dans Luz Mail ne tient pas si votre client d'IA a aussi un terminal, un accès à vos fichiers ou au web. Utilisez-le avec un profil dédié à Luz Mail, sans ces outils.</p>
+    </details>
+    <details class="page-client" id="client-local">
+      <summary>Modèle local (LM Studio, Jan)</summary>
+      <ol><li>Ajoutez ce bloc au fichier des serveurs MCP de l’application.</li><li>Choisissez un modèle qui sait appeler des outils.</li></ol>
+      <pre class="commande"><code id="commande-local"></code></pre>
+      <p class="garantie">La validation dans Luz Mail ne tient pas si votre client d'IA a aussi un terminal, un accès à vos fichiers ou au web. Utilisez-le avec un profil dédié à Luz Mail, sans ces outils.</p>
+    </details>
+  </div>
+  <div class="actions">
+    <button type="button" id="ouvrir-activite-assistant">Ouvrir le panneau « Activité de l’assistant »</button>
+  </div>
+</section>
+
+<!-- Réglages -->
+<section class="ecran page" id="ecran-reglages" data-ecran="reglages" hidden>
+  <div class="entete"><h1 tabindex="-1">Réglages</h1></div>
+  <div class="panneau">
+    <h2>Apparence</h2>
+    <fieldset class="choix-theme">
+      <legend>Thème</legend>
+      <label class="case-ligne"><input type="radio" name="theme" value="systeme"> Comme le système</label>
+      <label class="case-ligne"><input type="radio" name="theme" value="clair"> Clair</label>
+      <label class="case-ligne"><input type="radio" name="theme" value="sombre"> Sombre</label>
+    </fieldset>
+    <fieldset class="choix-langue">
+      <legend>Langue / Language</legend>
+      <label class="case-ligne"><input type="radio" name="langue" value="fr"> Français</label>
+      <label class="case-ligne"><input type="radio" name="langue" value="en"> English</label>
+    </fieldset>
+  </div>
+  <div class="panneau">
+    <h2>Liste des messages</h2>
+    <fieldset>
+      <legend>Densité</legend>
+      <label class="case-ligne"><input type="radio" name="densite-reglage" value="confortable"> Confortable</label>
+      <label class="case-ligne"><input type="radio" name="densite-reglage" value="compacte"> Compacte</label>
+    </fieldset>
+    <label class="case-ligne"><input type="checkbox" id="reglage-apercu"> Montrer l’aperçu du texte sous l’objet</label>
+  </div>
+  <div class="panneau">
+    <h2>Coffre des mots de passe</h2>
+    <fieldset>
+      <legend>Où garder les mots de passe des boîtes</legend>
+      <label class="case-ligne"><input type="radio" name="coffre" value="session"> Mode session, par défaut : en mémoire seulement, redemandés à chaque lancement, jamais écrits</label>
+      <label class="case-ligne"><input type="radio" name="coffre" value="trousseau"> Trousseau de cet ordinateur, essayé une fois sur un Mac</label>
+    </fieldset>
+    <p class="alerte-texte petit" id="coffre-toujours">Quand le Mac demande l’accès au trousseau, ne choisissez jamais « Toujours autoriser ».</p>
+    <p class="doux petit" id="coffre-en-service"></p>
+  </div>
+  <div class="panneau">
+    <h2>Envoi de messages</h2>
+    <label class="case-ligne"><input type="checkbox" id="reglage-envoi"> Autoriser l’envoi depuis Luz Mail, éteint par défaut</label>
+  </div>
+  <div class="panneau">
+    <h2>Vos données</h2>
+    <p id="reglages-donnees"></p>
+    <p>« Tout effacer » supprime la base, son journal et ses copies de sûreté, définitivement ; vos messages restent sur vos serveurs.</p>
+    <form class="actions" id="form-effacer">
+      <label class="champ"><span>Pour confirmer, tapez EFFACER</span><input type="text" id="confirmation-effacer" autocomplete="off"></label>
+      <button type="submit" class="danger" id="bouton-effacer" disabled>Tout effacer</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- Activité de l'assistant : colonne à droite, qui pousse le contenu -->
+<aside class="activite" id="activite" aria-label="Activité de l’assistant" hidden>
+  <div class="activite-tete">
+    <h2>Activité de l’assistant</h2>
+    <button type="button" class="bouton-icone" id="fermer-activite" aria-label="Fermer le panneau" title="Fermer le panneau"><svg class="icone" aria-hidden="true"><use href="#i-fermer"></use></svg></button>
+  </div>
+  <div class="onglets-panneau" role="tablist" aria-label="Panneau de l’assistant">
+    <button type="button" role="tab" id="onglet-discussion" aria-selected="false" aria-controls="corps-discussion">Discussion</button>
+    <button type="button" role="tab" id="onglet-activite" aria-selected="true" aria-controls="corps-activite">Activité</button>
+  </div>
+  <!-- Discussion avec votre clé d'API. Ce qui part est montré avant chaque envoi. -->
+  <div class="activite-corps" id="corps-discussion" role="tabpanel" aria-labelledby="onglet-discussion" hidden>
+    <p class="doux petit" id="discussion-etat">Clé d’API non saisie : réglez-la dans « Assistant IA ».</p>
+    <ol class="fil-discussion" id="discussion-fil" aria-live="polite"></ol>
+    <p class="petit compteur-discussion" id="discussion-compteur" role="status"></p>
+    <div class="apercu-discussion" id="discussion-apercu" hidden>
+      <h3>Ce qui va partir chez l’éditeur, rien ne part sans votre clic</h3>
+      <p class="petit" id="discussion-apercu-resume"></p>
+      <pre class="texte-envoi" id="discussion-apercu-texte"></pre>
+      <div class="actions"><button type="button" class="primaire" id="discussion-confirmer">Envoyer à l’éditeur</button><button type="button" id="discussion-annuler">Ne pas envoyer</button></div>
+    </div>
+    <form id="form-discussion">
+      <label class="case-ligne"><input type="checkbox" id="discussion-joindre" checked> Joindre les messages sélectionnés, ou à défaut le message ouvert</label>
+      <label class="champ"><span>Votre message à l’assistant</span><textarea id="discussion-texte" rows="3" maxlength="4000"></textarea></label>
+      <div class="actions">
+        <button type="submit" class="primaire" id="discussion-preparer">Voir ce qui partira</button>
+        <button type="button" id="discussion-arreter" disabled>Arrêter</button>
+        <button type="button" id="discussion-effacer">Effacer la discussion</button>
+      </div>
+    </form>
+  </div>
+  <div class="activite-corps" id="corps-activite" role="tabpanel" aria-labelledby="onglet-activite">
+    <p class="doux petit" id="activite-etat">Assistant débranché : il ne peut rien lire.</p>
+    <h3>Propositions en attente</h3>
+    <ul class="liste-activite" id="activite-propositions"></ul>
+    <div class="vide petit" id="activite-propositions-vide"><strong>Aucune proposition</strong>Ses propositions s’afficheront ici.</div>
+    <h3>Décidées</h3>
+    <ul class="liste-activite" id="activite-decidees"></ul>
+    <div class="vide petit" id="activite-decidees-vide"><strong>Aucune décision</strong>Vos décisions restent ici, avec leur résultat.</div>
+    <h3>Lectures et appels</h3>
+    <ul class="liste-activite" id="activite-lectures"></ul>
+    <div class="vide petit" id="activite-lectures-vide"><strong>Aucune lecture</strong>Les messages lus par l’assistant s’afficheront ici.</div>
+  </div>
+</aside>
+</div>
+
+<dialog class="aide" id="aide" aria-labelledby="aide-titre">
+  <h2 id="aide-titre">Raccourcis clavier</h2>
+  <dl class="raccourcis">
+    <dt><kbd>j</kbd></dt><dd>Message suivant</dd>
+    <dt><kbd>k</kbd></dt><dd>Message précédent</dd>
+    <dt><kbd>Entrée</kbd></dt><dd>Ouvrir le message choisi</dd>
+    <dt><kbd>x</kbd></dt><dd>Sélectionner ou désélectionner le message choisi</dd>
+    <dt><kbd>/</kbd></dt><dd>Aller à la recherche</dd>
+    <dt><kbd>Échap</kbd></dt><dd>Fermer, désélectionner ou revenir à la liste</dd>
+    <dt><kbd>?</kbd></dt><dd>Afficher cette aide</dd>
+  </dl>
+  <form method="dialog" class="actions"><button type="submit" class="primaire" id="fermer-aide">Fermer</button></form>
+</dialog>
+
+<dialog class="aide dialogue-annulation" id="dialogue-annulation" aria-labelledby="annulation-titre">
+  <h2 id="annulation-titre">Annuler ce tri ?</h2>
+  <p id="annulation-resume"></p>
+  <ul class="operations" id="annulation-operations"></ul>
+  <div class="actions">
+    <button type="button" id="confirmer-annulation" class="primaire">Confirmer l’annulation</button>
+    <button type="button" id="garder-tri">Garder le tri</button>
+  </div>
+</dialog>
+<dialog class="aide dialogue-envoi" id="dialogue-envoi" aria-labelledby="envoi-titre">
+  <h2 id="envoi-titre">Envoyer ce message ?</h2>
+  <p class="alerte-texte" id="envoi-alerte" hidden></p>
+  <dl class="apercu-envoi">
+    <dt>De</dt><dd id="envoi-de"></dd>
+    <dt>À</dt><dd id="envoi-a"></dd>
+    <dt>Objet</dt><dd id="envoi-objet"></dd>
+    <dt>Taille</dt><dd id="envoi-taille"></dd>
+  </dl>
+  <pre class="texte-envoi" id="envoi-texte"></pre>
+  <label class="champ"><span id="envoi-consigne">Pour confirmer, retapez l’adresse du premier destinataire</span><input type="text" id="envoi-retape" autocomplete="off" spellcheck="false"></label>
+  <p class="annulation-resultat" id="envoi-resultat" role="status" hidden></p>
+  <div class="actions">
+    <button type="button" class="primaire" id="confirmer-envoi" disabled>Envoyer maintenant</button>
+    <button type="button" id="garder-envoi">Ne pas envoyer</button>
+    <button type="button" class="primaire" id="fermer-envoi" hidden>Fermer</button>
+  </div>
+</dialog>
+</body>
+</html>

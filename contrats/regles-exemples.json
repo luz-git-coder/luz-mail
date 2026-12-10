@@ -1,0 +1,96 @@
+{
+  "_licence": "SPDX-License-Identifier: MIT",
+  "_note": "7 regles d'exemple au format 1 (contrats/regle-format.md). Adresses et domaines fictifs (.example, RFC 2606). Chacune est validee et simulee par tests/contrats/test_regles.py.",
+  "regles": [
+    {
+      "format": 1,
+      "nom": "Factures du fournisseur d'énergie",
+      "si": {"tout": [
+        {"champ": "expediteur_domaine", "op": "egal", "valeur": "energie.example"},
+        {"champ": "a_piece_jointe", "op": "vrai"}
+      ]},
+      "alors": [
+        {"action": "etiqueter", "etiquette": "Factures"},
+        {"action": "archiver"}
+      ],
+      "arreter": true
+    },
+    {
+      "format": 1,
+      "nom": "Lettres d'information",
+      "si": {"un_de": [
+        {"champ": "liste_id", "op": "contient", "valeur": "."},
+        {"champ": "objet", "op": "contient", "valeur": "newsletter"}
+      ]},
+      "alors": [
+        {"action": "etiqueter", "etiquette": "Lettres"},
+        {"action": "marquer_lu"},
+        {"action": "deplacer", "dossier": "Lettres"}
+      ],
+      "arreter": true
+    },
+    {
+      "format": 1,
+      "nom": "Clients prioritaires",
+      "si": {"tout": [
+        {"champ": "expediteur_domaine", "op": "dans", "valeur": ["client-a.example", "client-b.example"]},
+        {"champ": "lu", "op": "faux"}
+      ]},
+      "alors": [
+        {"action": "etiqueter", "etiquette": "Clients"},
+        {"action": "drapeau"}
+      ],
+      "arreter": false
+    },
+    {
+      "format": 1,
+      "nom": "Alertes d'emploi vers Luz Emploi",
+      "si": {"tout": [
+        {"champ": "expediteur", "op": "finit_par", "valeur": "@alertes.emploi.example"},
+        {"champ": "objet", "op": "commence_par", "valeur": "Nouvelles offres"}
+      ]},
+      "alors": [
+        {"action": "etiqueter", "etiquette": "Emploi"}
+      ],
+      "arreter": false
+    },
+    {
+      "format": 1,
+      "nom": "Vieux messages lus de la boîte perso",
+      "si": {"tout": [
+        {"champ": "boite", "op": "egal", "valeur": "perso"},
+        {"champ": "lu", "op": "vrai"},
+        {"champ": "age_jours", "op": "plus_de", "valeur": 30},
+        {"non": {"champ": "etiquette", "op": "egal", "valeur": "Clients"}}
+      ]},
+      "alors": [
+        {"action": "archiver"}
+      ],
+      "arreter": false
+    },
+    {
+      "format": 1,
+      "nom": "Accusé de lecture des demandes de devis",
+      "si": {"tout": [
+        {"champ": "objet", "op": "contient", "valeur": "devis"},
+        {"champ": "dossier", "op": "egal", "valeur": "INBOX"}
+      ]},
+      "alors": [
+        {"action": "etiqueter", "etiquette": "Devis"},
+        {"action": "preparer_brouillon", "modele": "Bonjour,\n\nMerci pour votre demande de devis ; je reviens vers vous sous 48 heures.\n\nBien cordialement"}
+      ],
+      "arreter": true
+    },
+    {
+      "format": 1,
+      "nom": "Lettres d'information à proposer à la suppression",
+      "si": {"tout": [
+        {"champ": "expediteur_domaine", "op": "egal", "valeur": "lettre.example"}
+      ]},
+      "alors": [
+        {"action": "suggerer_suppression"}
+      ],
+      "arreter": false
+    }
+  ]
+}
